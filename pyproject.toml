@@ -1,0 +1,30 @@
+[project]
+name = "py-sageroute"
+version = "0.1.0"
+description = "Modular Python reproduction of PANDA / SAGERoute / SAGERoute 2.0 analog detailed router"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+]
+
+[project.scripts]
+py-sageroute = "py_sageroute.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.13,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.uv.workspace]
+members = []
+
